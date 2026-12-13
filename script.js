@@ -242,6 +242,13 @@ function initialize() {
   const params = new URLSearchParams(window.location.search);
   state.listId = params.get("list");
   const configured = SUPABASE_URL.startsWith("https://") && !SUPABASE_URL.includes("YOUR_") && !SUPABASE_ANON_KEY.includes("YOUR_");
+  if (configured && !state.listId && window.crypto?.randomUUID) {
+    state.listId = window.crypto.randomUUID();
+    params.set("list", state.listId);
+    const nextUrl = window.location.pathname + "?" + params.toString();
+    window.history.replaceState({}, "", nextUrl);
+    showToast("このURLを家族に共有してください。");
+  }
   if (configured && state.listId && window.supabase?.createClient) {
     state.client = window.supabase.createClient(SUPABASE_URL, SUPABASE_ANON_KEY, {
       global: { headers: { "x-list-key": state.listId } }
