@@ -23,7 +23,7 @@
     <section class="list-section"><h2>今日中</h2><ul id="today-list" class="item-list"></ul><p id="today-empty" class="empty-message">タスクはありません</p></section>
     <section class="list-section"><h2>今週中</h2><ul id="week-list" class="item-list"></ul><p id="week-empty" class="empty-message">タスクはありません</p></section>
     <section class="list-section"><h2>いつか</h2><ul id="someday-list" class="item-list"></ul><p id="someday-empty" class="empty-message">タスクはありません</p></section>
-    <section class="list-section completed-section"><h2>完了タスク</h2><ul id="completed-list" class="item-list"></ul><p id="completed-empty" class="empty-message">完了したタスクはありません</p></section>
+    <section class="list-section completed-section"><h2>完了タスク</h2><ul id="completed-list" class="item-list"></ul><p id="completed-empty" class="empty-message">完了したタスクはありません</p><button id="clear-completed-button" class="secondary-button" type="button">完了リストを一括削除</button></section>
   </section>
   <section id="manage-screen" class="screen" hidden>
     <section class="form-section">
@@ -45,8 +45,7 @@
       <h2>完了タスクの管理</h2>
       <ul id="completed-registered" class="item-list"></ul>
       <p id="completed-registered-empty" class="empty-message">完了タスクはありません</p>
-      <button id="clear-completed-button" class="secondary-button" type="button">完了リストを一括削除</button>
-    </section>
+      </section>
   </section>
   <nav class="bottom-nav" aria-label="画面切り替え">
     <button class="nav-button is-active" data-screen="todo" type="button" aria-current="page"><span>☑</span>やることリスト</button>
