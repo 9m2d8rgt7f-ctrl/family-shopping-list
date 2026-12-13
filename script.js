@@ -231,6 +231,15 @@ async function clearCompleted() {
   render();
 }
 
+function generateListId() {
+  if (window.crypto?.randomUUID) return window.crypto.randomUUID();
+  return "xxxxxxxx-xxxx-4xxx-yxxx-xxxxxxxxxxxx".replace(/[xy]/g, character => {
+    const random = Math.floor(Math.random() * 16);
+    const value = character === "x" ? random : (random & 0x3) | 0x8;
+    return value.toString(16);
+  });
+}
+
 function initialize() {
   el.navButtons.forEach(button => button.addEventListener("click", () => switchScreen(button.dataset.screen)));
   el.refresh.addEventListener("click", loadItems);
@@ -242,8 +251,8 @@ function initialize() {
   const params = new URLSearchParams(window.location.search);
   state.listId = params.get("list");
   const configured = SUPABASE_URL.startsWith("https://") && !SUPABASE_URL.includes("YOUR_") && !SUPABASE_ANON_KEY.includes("YOUR_");
-  if (configured && !state.listId && window.crypto?.randomUUID) {
-    state.listId = window.crypto.randomUUID();
+  if (configured && !state.listId) {
+    state.listId = generateListId();
     params.set("list", state.listId);
     const nextUrl = window.location.pathname + "?" + params.toString();
     window.history.replaceState({}, "", nextUrl);
